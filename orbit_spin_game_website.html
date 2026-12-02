@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101026">
+<title>Orbit — Play. Spin. Enjoy.</title>
+<style>
+:root{--bg:#101026;--panel:#1a1a38;--panel2:#222248;--text:#f7f6ff;--muted:#b8b6d6;--pink:#ff5da2;--cyan:#68e8ff;--yellow:#ffe66d;--purple:#a78bfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#30215c 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}.container{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#101026eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff15}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:24px;letter-spacing:-1px}.brand b{color:var(--pink)}.links{display:flex;gap:24px;color:var(--muted);font-size:14px}.links a:hover,.links a.active{color:white}
+.menu{display:none;background:transparent;color:white;border:1px solid #ffffff30;border-radius:10px;padding:8px 12px}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:18px 0}.hero h1 span{color:var(--pink)}.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:510px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:13px;padding:13px 20px;background:linear-gradient(120deg,var(--pink),#ff8a79);color:#241026;font-weight:850;cursor:pointer;box-shadow:0 8px 28px #ff5da230}.btn.secondary{background:#ffffff0d;color:var(--text);border:1px solid #ffffff24;box-shadow:none}.btn:active{transform:scale(.98)}
+.hero-art{min-height:310px;display:grid;place-items:center;position:relative}.orb{width:250px;height:250px;border-radius:50%;background:linear-gradient(145deg,#ff5da2,#8b5cf6 58%,#52dfff);box-shadow:0 0 80px #a855f755;display:grid;place-items:center;font-size:100px;transform:rotate(-12deg);border:9px solid #ffffff18}.spark{position:absolute;font-size:30px;animation:float 3s ease-in-out infinite}.s1{top:15%;left:13%;color:var(--yellow)}.s2{bottom:13%;right:12%;color:var(--cyan);animation-delay:1s}.s3{top:20%;right:12%;color:var(--pink);animation-delay:.5s}@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+section{padding:55px 0;scroll-margin-top:80px}.sectionhead{text-align:center;margin-bottom:30px}.sectionhead h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:0 0 9px}.sectionhead p{color:var(--muted);margin:0}
+.game-layout{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:center}.wheel-card,.side-card,.tile{background:linear-gradient(145deg,#1c1c3b,#17172e);border:1px solid #ffffff16;border-radius:24px;padding:24px}
+.wheel-wrap{position:relative;width:min(100%,430px);margin:0 auto}.pointer{position:absolute;z-index:2;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:37px solid white;filter:drop-shadow(0 4px 5px #0008)}
+canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 28px #0005)}.spinrow{text-align:center;margin-top:18px}.spinrow .btn{min-width:175px;font-size:16px}.result{min-height:27px;text-align:center;color:var(--yellow);font-weight:800;margin-top:12px}
+.side-card h3{margin:0 0 8px;font-size:21px}.side-card p{color:var(--muted);font-size:14px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.chip{background:#ffffff0c;border:1px solid #ffffff20;color:#dddaf7;border-radius:100px;padding:8px 12px;cursor:pointer;font-size:13px}.chip:hover{border-color:var(--pink)}.note{font-size:12px;color:#9290b5;line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile .emoji{font-size:30px}.tile h3{margin:10px 0 5px}.tile p{margin:0;color:var(--muted);font-size:14px}
+.contactbox{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(110deg,#2b2051,#1c2547);border:1px solid #ffffff18;padding:30px;border-radius:22px}.contactbox h2{margin:0 0 8px}.contactbox p{margin:0;color:var(--muted)}.contactdetails{display:grid;gap:10px;color:var(--cyan);font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid #ffffff14;padding:25px 0;color:#8e8cae;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-art{min-height:250px}.orb{width:205px;height:205px;font-size:80px}.game-layout{grid-template-columns:1fr}.side-card{order:2}.tiles{grid-template-columns:1fr}.contactbox{flex-direction:column;align-items:flex-start}.links{gap:14px}.links a{font-size:13px}}
+@media(max-width:480px){nav{height:64px}.brand{font-size:21px}.links{gap:10px}.links a{font-size:12px}.hero h1{letter-spacing:-2px}.wheel-card,.side-card{padding:16px}.links a[href="#other"]{display:none}}
+</style>
+</head>
+<body>
+<header><div class="container"><nav>
+<a class="brand" href="#home">orbit<b>.</b></a>
+<div class="links"><a href="#home" class="active">Home</a><a href="#game">Game</a><a href="#other">Other</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+<main>
+<section class="container hero" id="home">
+<div><div class="eyebrow">A LITTLE FUN ON THE INTERNET</div><h1>Play. Spin.<br><span>Enjoy.</span></h1>
+<p>Welcome to Orbit — your tiny corner of the internet for fun. Try the wheel, see where it lands, and come back for more.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px"><a class="btn" href="#game">🎡 Play the wheel</a><a class="btn secondary" href="#other">Explore website</a></div>
+</div>
+<div class="hero-art"><div class="orb">🎡</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
+</section>
+<section id="game"><div class="container"><div class="sectionhead"><h2>Spin the wheel</h2><p>Tap spin and let the wheel choose a fun result.</p></div>
+<div class="game-layout"><div class="wheel-card"><div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" width="700" height="700" aria-label="Spin wheel game"></canvas></div><div class="spinrow"><button class="btn" id="spin">SPIN THE WHEEL ✨</button><div class="result" id="result" aria-live="polite">Ready when you are!</div></div></div>
+<aside class="side-card"><h3>How to play</h3><p>1. Press the spin button.<br>2. Watch the wheel spin.<br>3. See your random result!</p><div class="quick"><button class="chip" data-set="fun">Fun wheel</button><button class="chip" data-set="colors">Color wheel</button><button class="chip" data-set="choices">Choice wheel</button></div><p class="note">This is a just-for-fun random game. Results have no cash value or prizes.</p></aside></div>
+</div></section>
+<section id="other"><div class="container"><div class="sectionhead"><h2>More on Orbit</h2><p>This space is ready for things you add in the future.</p></div><div class="tiles">
+<div class="tile"><div class="emoji">🕹️</div><h3>More games</h3><p>New mini-games can be added here later.</p></div>
+<div class="tile"><div class="emoji">🌟</div><h3>Fun surprises</h3><p>Ideas, challenges, or random fun features.</p></div>
+<div class="tile"><div class="emoji">🚀</div><h3>Coming soon</h3><p>Your website can grow whenever you're ready.</p></div>
+</div></div></section>
+<section id="contact"><div class="container"><div class="contactbox"><div><h2>Say hello 👋</h2><p>Questions, ideas, or just want to connect?</p></div><div class="contactdetails"><a href="mailto:YOUR_EMAIL@example.com">✉ YOUR_EMAIL@example.com</a><a href="tel:+977000000000">☎ +977 YOUR PHONE NUMBER</a></div></div><p class="note" style="margin-top:12px">Before publishing, replace the sample email and phone number with your own contact details.</p></div></section>
+</main>
+<footer><div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 Orbit. Made for fun.</span><span>Home · Game · Other · Contact</span></div></footer>
+<script>
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d'),spinBtn=document.getElementById('spin'),result=document.getElementById('result');
+const sets={fun:['Try again','Big smile','Lucky star','Take a break','Awesome!','Mystery','High five','Good vibes'],colors:['Pink','Blue','Purple','Yellow','Green','Orange','Red','Cyan'],choices:['Option 1','Option 2','Option 3','Option 4','Option 5','Option 6','Option 7','Option 8']};
+let labels=sets.fun,angle=0,spinning=false;
+const colors=['#ff5da2','#7c5cff','#43d9ff','#ffd95e','#55e6a5','#ff9866','#f26f9b','#a78bfa'];
+function draw(){let n=labels.length,arc=Math.PI*2/n;ctx.clearRect(0,0,700,700);ctx.save();ctx.translate(350,350);ctx.rotate(angle);for(let i=0;i<n;i++){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,322,i*arc,(i+1)*arc);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();ctx.save();ctx.rotate(i*arc+arc/2);ctx.textAlign='right';ctx.fillStyle='#18142b';ctx.font='bold 27px system-ui';ctx.fillText(labels[i].length>15?labels[i].slice(0,14)+'…':labels[i],285,9);ctx.restore();}ctx.beginPath();ctx.arc(0,0,48,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#24203c';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#201b3b';ctx.textAlign='center';ctx.font='bold 25px system-ui';ctx.fillText('GO',0,9);ctx.restore();}
+draw();
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{if(spinning)return;labels=sets[b.dataset.set];angle=0;result.textContent='Wheel changed — spin it!';draw();}));
+spinBtn.addEventListener('click',()=>{if(spinning)return;spinning=true;spinBtn.disabled=true;result.textContent='Spinning…';let start=angle,extra=(Math.PI*2)*(5+Math.random()*4)+Math.random()*Math.PI*2,duration=4200,startTime=null;function frame(t){if(!startTime)startTime=t;let p=Math.min((t-startTime)/duration,1),ease=1-Math.pow(1-p,4);angle=start+extra*ease;draw();if(p<1)requestAnimationFrame(frame);else{angle%=Math.PI*2;let arc=2*Math.PI/labels.length;let pointerAngle=(Math.PI*1.5-angle+Math.PI*2)%(Math.PI*2);let idx=Math.floor(pointerAngle/arc)%labels.length;result.textContent='✨ Result: '+labels[idx]+'!';spinning=false;spinBtn.disabled=false;}}requestAnimationFrame(frame);});
+</script>
+</body>
+</html>
